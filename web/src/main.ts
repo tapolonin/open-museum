@@ -1,25 +1,8 @@
 import { Component, computed, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
-interface Work {
-  title: string;
-  creator: string;
-  medium: string;
-  description: string;
-}
-
-interface Room {
-  id: string;
-  name: string;
-  theme: string;
-  connections: string[];
-  works: Work[];
-}
-
-interface Museum {
-  name: string;
-  buildings: { name: string; floors: { name: string; rooms: Room[] }[] }[];
-}
+import { museumRooms, resolveRoom, connectedRooms } from './catalog';
+import type { Museum } from './catalog';
 
 @Component({
   selector: 'museum-app',
@@ -92,14 +75,9 @@ class MuseumApp {
   readonly museumIndex = signal(0);
   readonly roomId = signal<string | undefined>(undefined);
   readonly museum = computed<Museum | undefined>(() => this.museums()[this.museumIndex()]);
-  readonly rooms = computed(() => this.museum()?.buildings.flatMap(
-    building => building.floors.flatMap(floor => floor.rooms)
-  ) ?? []);
-  readonly room = computed<Room | undefined>(() => this.rooms().find(room => room.id === this.roomId()) ?? this.rooms()[0]);
-  readonly connections = computed(() => (this.room()?.connections ?? []).flatMap(id => {
-    const target = this.rooms().find(room => room.id === id);
-    return target ? [target] : [];
-  }));
+  readonly rooms = computed(() => museumRooms(this.museum()));
+  readonly room = computed(() => resolveRoom(this.rooms(), this.roomId(), this.museum()?.entranceRoomId));
+  readonly connections = computed(() => connectedRooms(this.rooms(), this.room()));
 
   constructor() {
     void this.load();

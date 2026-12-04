@@ -2,6 +2,7 @@
   "museums": [
     {
       "name": "Museum of Everyday Light",
+      "entranceRoomId": "arrival",
       "buildings": [
         {
           "name": "East Pavilion",
@@ -13,7 +14,12 @@
                   "id": "window-room",
                   "name": "The Window Room",
                   "theme": "Light through glass",
-                  "connections": ["shadow-study"],
+                  "connections": [
+                    "arrival",
+                    "prism-lab",
+                    "shadow-study",
+                    "frosted-gallery"
+                  ],
                   "works": [
                     {
                       "title": "North Window",
@@ -22,6 +28,46 @@
                       "description": "A pale rectangle of morning light falls across an empty studio."
                     }
                   ]
+                },
+                {
+                  "id": "prism-lab",
+                  "name": "Prism Lab",
+                  "theme": "Refraction",
+                  "connections": [
+                    "window-room",
+                    "lantern-room",
+                    "reflecting-pool",
+                    "spectrum-room"
+                  ],
+                  "works": [
+                    {
+                      "title": "Split Beam",
+                      "creator": "Ivo Arden",
+                      "medium": "Glass",
+                      "description": "A cut prism turns white light into a band of color."
+                    }
+                  ]
+                },
+                {
+                  "id": "frosted-gallery",
+                  "name": "Frosted Gallery",
+                  "theme": "Diffused daylight",
+                  "connections": [
+                    "window-room",
+                    "spectrum-room"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "spectrum-room",
+                  "name": "Spectrum Room",
+                  "theme": "Color separation",
+                  "connections": [
+                    "prism-lab",
+                    "frosted-gallery",
+                    "sun-dial"
+                  ],
+                  "works": []
                 }
               ]
             },
@@ -32,15 +78,372 @@
                   "id": "shadow-study",
                   "name": "Shadow Study",
                   "theme": "Light in motion",
-                  "connections": ["window-room"],
+                  "connections": [
+                    "window-room",
+                    "lantern-room",
+                    "bridge",
+                    "silhouette-studio"
+                  ],
                   "works": [
                     {
                       "title": "After the Sun Moved",
                       "creator": "Ivo Arden",
                       "medium": "Paper installation",
-                      "description": "Suspended sheets cast overlapping shadows that change as visitors walk past."
+                      "description": "Suspended sheets cast overlapping shadows as visitors walk past."
                     }
                   ]
+                },
+                {
+                  "id": "lantern-room",
+                  "name": "Lantern Room",
+                  "theme": "Portable light",
+                  "connections": [
+                    "prism-lab",
+                    "shadow-study",
+                    "mirror-study"
+                  ],
+                  "works": [
+                    {
+                      "title": "Night Crossing",
+                      "creator": "Mara Vale",
+                      "medium": "Metalwork",
+                      "description": "A lantern frame folds down for travel."
+                    }
+                  ]
+                },
+                {
+                  "id": "silhouette-studio",
+                  "name": "Silhouette Studio",
+                  "theme": "Figure and shadow",
+                  "connections": [
+                    "shadow-study",
+                    "mirror-study"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "mirror-study",
+                  "name": "Mirror Study",
+                  "theme": "Reflection and symmetry",
+                  "connections": [
+                    "lantern-room",
+                    "silhouette-studio",
+                    "blue-gallery",
+                    "dawn-balcony"
+                  ],
+                  "works": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Central Hall",
+          "floors": [
+            {
+              "name": "Ground floor",
+              "rooms": [
+                {
+                  "id": "arrival",
+                  "name": "Entrance Hall",
+                  "theme": "Orientation",
+                  "connections": [
+                    "reflecting-pool",
+                    "window-room",
+                    "print-shop",
+                    "bridge",
+                    "ticket-court"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "reflecting-pool",
+                  "name": "Reflecting Pool",
+                  "theme": "Water and reflections",
+                  "connections": [
+                    "arrival",
+                    "prism-lab",
+                    "color-archive",
+                    "sun-dial"
+                  ],
+                  "works": [
+                    {
+                      "title": "Still Surface",
+                      "creator": "Ada Moss",
+                      "medium": "Installation",
+                      "description": "A narrow basin reflects the roof above."
+                    }
+                  ]
+                },
+                {
+                  "id": "ticket-court",
+                  "name": "Ticket Court",
+                  "theme": "Orientation",
+                  "connections": [
+                    "arrival",
+                    "sun-dial"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "sun-dial",
+                  "name": "Sundial Court",
+                  "theme": "Timekeeping",
+                  "connections": [
+                    "reflecting-pool",
+                    "ticket-court",
+                    "spectrum-room"
+                  ],
+                  "works": []
+                }
+              ]
+            },
+            {
+              "name": "First floor",
+              "rooms": [
+                {
+                  "id": "bridge",
+                  "name": "Skybridge",
+                  "theme": "Between buildings",
+                  "connections": [
+                    "arrival",
+                    "shadow-study",
+                    "color-archive",
+                    "projection-room",
+                    "observatory",
+                    "pigment-lab"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "color-archive",
+                  "name": "Color Archive",
+                  "theme": "Pigments",
+                  "connections": [
+                    "bridge",
+                    "reflecting-pool",
+                    "roof-terrace",
+                    "blue-gallery"
+                  ],
+                  "works": [
+                    {
+                      "title": "Blue Index",
+                      "creator": "Nell Finch",
+                      "medium": "Works on paper",
+                      "description": "Pigment swatches chart a range of indigo tones."
+                    }
+                  ]
+                },
+                {
+                  "id": "pigment-lab",
+                  "name": "Pigment Lab",
+                  "theme": "Mineral colors",
+                  "connections": [
+                    "bridge",
+                    "blue-gallery",
+                    "star-chart"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "blue-gallery",
+                  "name": "Blue Gallery",
+                  "theme": "Indigo and cobalt",
+                  "connections": [
+                    "color-archive",
+                    "pigment-lab",
+                    "mirror-study",
+                    "screening-room"
+                  ],
+                  "works": []
+                }
+              ]
+            },
+            {
+              "name": "Second floor",
+              "rooms": [
+                {
+                  "id": "observatory",
+                  "name": "Observatory",
+                  "theme": "Celestial light",
+                  "connections": [
+                    "bridge",
+                    "roof-terrace",
+                    "star-chart"
+                  ],
+                  "works": [
+                    {
+                      "title": "Winter Transit",
+                      "creator": "Sol Rivera",
+                      "medium": "Photograph",
+                      "description": "A long exposure follows a star across the winter sky."
+                    }
+                  ]
+                },
+                {
+                  "id": "roof-terrace",
+                  "name": "Roof Terrace",
+                  "theme": "Daylight",
+                  "connections": [
+                    "color-archive",
+                    "observatory",
+                    "dawn-balcony"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "star-chart",
+                  "name": "Star Chart Room",
+                  "theme": "Astronomy",
+                  "connections": [
+                    "observatory",
+                    "dawn-balcony",
+                    "pigment-lab"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "dawn-balcony",
+                  "name": "Dawn Balcony",
+                  "theme": "Sunrise",
+                  "connections": [
+                    "roof-terrace",
+                    "star-chart",
+                    "mirror-study"
+                  ],
+                  "works": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "West Workshop",
+          "floors": [
+            {
+              "name": "Ground floor",
+              "rooms": [
+                {
+                  "id": "print-shop",
+                  "name": "Print Shop",
+                  "theme": "Printmaking",
+                  "connections": [
+                    "arrival",
+                    "street-gallery",
+                    "projection-room",
+                    "contact-studio"
+                  ],
+                  "works": [
+                    {
+                      "title": "Sun Trace",
+                      "creator": "Nell Finch",
+                      "medium": "Cyanotype",
+                      "description": "Fern silhouettes appear in blue on treated paper."
+                    }
+                  ]
+                },
+                {
+                  "id": "street-gallery",
+                  "name": "Street Gallery",
+                  "theme": "Public lighting",
+                  "connections": [
+                    "print-shop",
+                    "material-study",
+                    "negative-vault"
+                  ],
+                  "works": [
+                    {
+                      "title": "Corner Lamp",
+                      "creator": "Sol Rivera",
+                      "medium": "Photograph",
+                      "description": "A lamp illuminates a quiet intersection at dusk."
+                    }
+                  ]
+                },
+                {
+                  "id": "contact-studio",
+                  "name": "Contact Studio",
+                  "theme": "Photographic printing",
+                  "connections": [
+                    "print-shop",
+                    "negative-vault"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "negative-vault",
+                  "name": "Negative Vault",
+                  "theme": "Film archives",
+                  "connections": [
+                    "street-gallery",
+                    "contact-studio",
+                    "editing-suite"
+                  ],
+                  "works": []
+                }
+              ]
+            },
+            {
+              "name": "First floor",
+              "rooms": [
+                {
+                  "id": "projection-room",
+                  "name": "Projection Room",
+                  "theme": "Moving images",
+                  "connections": [
+                    "bridge",
+                    "print-shop",
+                    "material-study",
+                    "editing-suite"
+                  ],
+                  "works": [
+                    {
+                      "title": "Four Frames",
+                      "creator": "Ada Moss",
+                      "medium": "Film loop",
+                      "description": "Four exposures repeat with a pause between each sequence."
+                    }
+                  ]
+                },
+                {
+                  "id": "material-study",
+                  "name": "Material Study",
+                  "theme": "Translucent materials",
+                  "connections": [
+                    "street-gallery",
+                    "projection-room",
+                    "screening-room"
+                  ],
+                  "works": [
+                    {
+                      "title": "Milk Glass",
+                      "creator": "Ivo Arden",
+                      "medium": "Glass",
+                      "description": "Thin cast panels diffuse light across a wall."
+                    }
+                  ]
+                },
+                {
+                  "id": "editing-suite",
+                  "name": "Editing Suite",
+                  "theme": "Film editing",
+                  "connections": [
+                    "projection-room",
+                    "screening-room",
+                    "negative-vault"
+                  ],
+                  "works": []
+                },
+                {
+                  "id": "screening-room",
+                  "name": "Screening Room",
+                  "theme": "Projected light",
+                  "connections": [
+                    "material-study",
+                    "editing-suite",
+                    "blue-gallery"
+                  ],
+                  "works": []
                 }
               ]
             }
