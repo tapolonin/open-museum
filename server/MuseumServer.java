@@ -12,7 +12,8 @@ public class MuseumServer {
             ? "{\"museums\":[]}".getBytes(StandardCharsets.UTF_8)
             : Files.readAllBytes(Path.of(args[0]));
 
-        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 8080), 0);
+        int port = Integer.parseInt(System.getenv().getOrDefault("MUSEUM_PORT", "8080"));
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
         server.createContext("/api/catalog", exchange -> {
             try (exchange) {
                 if (!exchange.getRequestURI().getPath().equals("/api/catalog")) {
@@ -28,7 +29,7 @@ public class MuseumServer {
             }
         });
         server.start();
-        System.out.println("Museum API listening on http://127.0.0.1:8080/api/catalog");
+        System.out.println("Museum API listening on http://127.0.0.1:" + port + "/api/catalog");
     }
 
     private static void sendCatalog(HttpExchange exchange, byte[] catalog) throws IOException {

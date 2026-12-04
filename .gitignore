@@ -2,3 +2,5 @@
 /web/dist/
 /web/.angular/
 /data/
+/web/playwright-report/
+/web/test-results/

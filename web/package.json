@@ -1,7 +1,11 @@
 {
   "name": "open-museum-web",
   "private": true,
-  "scripts": { "build": "ng build", "start": "ng serve --proxy-config proxy.json" },
+  "scripts": {
+    "build": "ng build",
+    "start": "ng serve --proxy-config proxy.json",
+    "test:e2e": "playwright test"
+  },
   "dependencies": {
     "@angular/common": "^21.0.0",
     "@angular/core": "^21.0.0",
@@ -13,6 +17,7 @@
     "@angular/cli": "^21.0.0",
     "@angular/compiler": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
+    "@playwright/test": "^1.65.2",
     "typescript": "~5.9.3"
   }
 }
