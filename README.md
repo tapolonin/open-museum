@@ -27,3 +27,7 @@ Pass your JSON catalog path as the first argument to the Java server. Launch wit
 A catalog has a `museums` array. Each museum has a name and a list of buildings. Each building has a name and a list of floors. Each floor has a name and a list of rooms. Rooms have a name, theme, ID, connections, and works. Use unique room IDs within a museum. List target room IDs in `connections` and add a reverse connection when visitors should be able to travel in both directions. Each work has a title, creator, medium, and description. Use empty arrays for rooms with no works or connections.
 
 The example catalog is entirely fictional. The app builds and runs independently of that file.
+
+## Tests
+
+Run the browser tests from `web` with `npx playwright install chromium` and `npm run test:e2e`. Playwright starts the test servers, so ports 8217 and 4217 need to be free. The GitHub Actions workflow runs the Angular build and browser suite.
