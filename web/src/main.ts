@@ -1,14 +1,18 @@
+import { provideHttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
 import { Presence, roomKey } from './presence';
 import { MuseumMap } from './museum-map';
+import { RoomDetails } from './room-details';
+import { CatalogService } from './catalog.service';
 import { museumRooms, resolveRoom, connectedRooms } from './catalog';
 import type { Museum } from './catalog';
 
 @Component({
   selector: 'museum-app',
-  imports: [MuseumMap],
+  imports: [MuseumMap, RoomDetails],
   providers: [Presence],
   template: `
     <header>
@@ -64,31 +68,8 @@ import type { Museum } from './catalog';
               }
             }
           </nav>
-          <section aria-label="Current room">
-            @if (room(); as currentRoom) {
-              <p class="theme">{{ currentRoom.theme }}</p>
-              <h2 #heading tabindex="-1">{{ currentRoom.name }}</h2>
-              @for (work of currentRoom.works; track $index) {
-                <article>
-                  <h3>{{ work.title }}</h3>
-                  <p class="detail">{{ work.creator }} · {{ work.medium }}</p>
-                  <p>{{ work.description }}</p>
-                </article>
-              } @empty {
-                <p>This room has no works on display.</p>
-              }
-              @if (connections().length) {
-                <h3>Connected rooms</h3>
-                <div class="connections">
-                  @for (item of connections(); track item.id) {
-                    <button type="button" (click)="openRoom(item.id, heading)">{{ item.name }}</button>
-                  }
-                </div>
-              }
-            } @else {
-              <p>This museum has no rooms to explore.</p>
-            }
-          </section>
+          <museum-room-details [room]="room()" [connections]="connections()"
+            (select)="openRoom($event)" />
         </div>
       } @else {
         <h1>Explore a museum</h1>
@@ -110,6 +91,7 @@ class MuseumApp {
   readonly activeVisitors = computed(() => Object.values(this.roomCounts() ?? {}).reduce(
     (total, count) => total + count, 0
   ));
+  private readonly catalog = inject(CatalogService);
   readonly museums = signal<Museum[]>([]);
   readonly loading = signal(true);
   readonly error = signal(false);
@@ -134,9 +116,7 @@ class MuseumApp {
     this.loading.set(true);
     this.error.set(false);
     try {
-      const response = await fetch('/api/catalog');
-      if (!response.ok) throw new Error('Catalog request failed');
-      const catalog: { museums: Museum[] } = await response.json();
+      const catalog = await firstValueFrom(this.catalog.load());
       this.museums.set(catalog.museums);
       this.selectMuseum(0);
     } catch {
@@ -161,10 +141,9 @@ class MuseumApp {
     this.roomId.set(undefined);
   }
 
-  openRoom(id: string, focusTarget?: HTMLElement) {
+  openRoom(id: string) {
     this.roomId.set(id);
-    focusTarget?.focus();
   }
 }
 
-void bootstrapApplication(MuseumApp);
+void bootstrapApplication(MuseumApp, { providers: [provideHttpClient()] });

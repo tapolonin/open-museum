@@ -9,8 +9,9 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: devices['Desktop Chrome'] }],
   webServer: [
     {
-      command: 'java server/MuseumServer.java examples/catalog.json',
+      command: 'mvn -q -f server/pom.xml compile exec:java -Dexec.args=examples/catalog.json',
       cwd: '..',
+      timeout: 120_000,
       env: { MUSEUM_PORT: '8217' },
       url: 'http://127.0.0.1:8217/api/catalog'
     },
