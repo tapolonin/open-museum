@@ -1,16 +1,19 @@
+package org.openmuseum;
+
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import org.openmuseum.catalog.Catalog;
+import org.openmuseum.catalog.CatalogJson;
 
 public class MuseumServer {
     public static void main(String[] args) throws IOException {
-        byte[] catalog = args.length == 0
-            ? "{\"museums\":[]}".getBytes(StandardCharsets.UTF_8)
-            : Files.readAllBytes(Path.of(args[0]));
+        var json = new CatalogJson();
+        Catalog catalog = args.length == 0 ? new Catalog(List.of()) : json.read(Path.of(args[0]));
+        byte[] response = json.write(catalog);
 
         int port = Integer.parseInt(System.getenv().getOrDefault("MUSEUM_PORT", "8080"));
         var server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
@@ -25,7 +28,7 @@ public class MuseumServer {
                     exchange.sendResponseHeaders(405, -1);
                     return;
                 }
-                sendCatalog(exchange, catalog);
+                sendCatalog(exchange, response);
             }
         });
         server.start();
