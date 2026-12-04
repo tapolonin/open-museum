@@ -13,10 +13,24 @@ export interface Room {
   works: Work[];
 }
 
+export interface Catalog {
+  museums: Museum[];
+}
+
+export interface Building {
+  name: string;
+  floors: Floor[];
+}
+
+export interface Floor {
+  name: string;
+  rooms: Room[];
+}
+
 export interface Museum {
   entranceRoomId?: string;
   name: string;
-  buildings: { name: string; floors: { name: string; rooms: Room[] }[] }[];
+  buildings: Building[];
 }
 
 export function museumRooms(museum: Museum | undefined): Room[] {
