@@ -28,6 +28,10 @@ A catalog has a `museums` array. Each museum has a name and a list of buildings.
 
 The fictional example has three buildings, seven floors, and 28 rooms. Set a museum's optional `entranceRoomId` to choose where visits start. Catalogs without that field start in the first room. The app builds and runs independently of that file.
 
+## Museum map
+
+The map shows every room in the selected museum and the connections between them. The current room and its direct destinations are highlighted. Select any room on the map to open it.
+
 ## Tests
 
 Run the browser tests from `web` with `npx playwright install chromium` and `npm run test:e2e`. Playwright starts the test servers, so ports 8217 and 4217 need to be free. Run the Java tests from the repository root with `mvn -f server/pom.xml test`. GitHub Actions runs the Java tests, Angular build, and browser suite.

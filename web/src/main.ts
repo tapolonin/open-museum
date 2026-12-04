@@ -3,6 +3,7 @@ import { firstValueFrom } from 'rxjs';
 import { Component, computed, inject, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
+import { MuseumMap } from './museum-map';
 import { RoomDetails } from './room-details';
 import { CatalogService } from './catalog.service';
 import { museumRooms, resolveRoom, connectedRooms } from './catalog';
@@ -10,7 +11,7 @@ import type { Museum } from './catalog';
 
 @Component({
   selector: 'museum-app',
-  imports: [RoomDetails],
+  imports: [MuseumMap, RoomDetails],
   template: `
     <header><span>Open Museum</span></header>
     <main>
@@ -27,6 +28,12 @@ import type { Museum } from './catalog';
             @for (item of museums(); track $index) { <option>{{ item.name }}</option> }
           </select>
         }
+        <section class="map-section" aria-labelledby="map-title">
+          <h2 id="map-title">Museum map</h2>
+          <p>Outlined rooms connect directly to your current room. Select any room to open it.</p>
+          <museum-map [museum]="currentMuseum" [current]="room()?.id" [nearby]="nearbyIds()"
+            (select)="openRoom($event)" />
+        </section>
         <div class="layout">
           <nav aria-label="Rooms">
             @for (building of currentMuseum.buildings; track $index) {
@@ -60,6 +67,7 @@ class MuseumApp {
   readonly museum = computed<Museum | undefined>(() => this.museums()[this.museumIndex()]);
   readonly rooms = computed(() => museumRooms(this.museum()));
   readonly room = computed(() => resolveRoom(this.rooms(), this.roomId(), this.museum()?.entranceRoomId));
+  readonly nearbyIds = computed(() => this.room()?.connections ?? []);
   readonly connections = computed(() => connectedRooms(this.rooms(), this.room()));
 
   constructor() {
