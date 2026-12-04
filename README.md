@@ -35,3 +35,17 @@ The map shows every room in the selected museum and the connections between them
 ## Tests
 
 Run the browser tests from `web` with `npx playwright install chromium` and `npm run test:e2e`. Playwright starts the test servers, so ports 8217 and 4217 need to be free. Run the Java tests from the repository root with `mvn -f server/pom.xml test`. GitHub Actions runs the Java tests, Angular build, and browser suite.
+
+## Live occupancy
+
+Start the Java API with the optional `MUSEUM_ADMIN_KEY` environment variable set to a private value. For example, in Bash, stop the existing Java process and run:
+
+```bash
+read -rsp 'Admin key: ' museum_admin_key; echo
+MUSEUM_ADMIN_KEY="$museum_admin_key" mvn -f server/pom.xml compile exec:java -Dexec.args=examples/catalog.json
+unset museum_admin_key
+```
+
+Open **Admin view** in the web app and enter that value to see the current museum's visitor total and counts on the map. The admin key stays in browser memory until you lock or leave the view. Keep it out of source control.
+
+Each visitor tab has a temporary random visit ID. The browser reports the current room when it changes and every 15 seconds. The API aggregates the most recent report from each tab and drops it after 60 seconds. Counts are approximate, can take up to 60 seconds to reflect departures, and reset when the Java process restarts. The occupancy API is off by default. This is a local demo with a shared admin key and in-memory counts.

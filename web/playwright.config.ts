@@ -1,4 +1,7 @@
+import { randomUUID } from 'node:crypto';
 import { defineConfig, devices } from '@playwright/test';
+
+process.env.MUSEUM_ADMIN_KEY ??= randomUUID();
 
 export default defineConfig({
   testDir: './e2e',

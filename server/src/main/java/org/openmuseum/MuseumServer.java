@@ -31,6 +31,9 @@ public class MuseumServer {
                 sendCatalog(exchange, response);
             }
         });
+        var presence = new Presence();
+        server.createContext("/api/presence", presence::handle);
+        server.createContext("/api/admin/occupancy", presence::handle);
         server.start();
         System.out.println("Museum API listening on http://127.0.0.1:" + port + "/api/catalog");
     }
