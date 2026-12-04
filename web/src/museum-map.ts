@@ -23,6 +23,7 @@ import type { Museum } from './catalog';
             [style.left.px]="node.x" [style.top.px]="node.y" (click)="select.emit(node.room.id)">
             {{ node.room.name }}
             @if (node.room.id === current()) { <small>You are here</small> }
+            @if (counts(); as roomCounts) { <small>{{ roomCounts[node.room.id] || 0 }} active</small> }
           </button>
         }
       </div>
@@ -33,6 +34,7 @@ export class MuseumMap {
   readonly museum = input.required<Museum>();
   readonly current = input<string>();
   readonly nearby = input<string[]>([]);
+  readonly counts = input<Record<string, number>>();
   readonly select = output<string>();
 
   readonly layout = computed(() => {

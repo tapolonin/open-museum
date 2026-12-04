@@ -46,3 +46,9 @@ select { margin: 0 0 1.5rem .5rem; }
 .map-node small { display: block; margin-top: .2rem; }
 .map-node.connected { border: 2px solid #995538; }
 .map-node[aria-current] { background: #663b2a; border-color: #663b2a; color: white; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+header button { color: #242323; margin: 0; }
+.admin-panel { margin-bottom: 1.5rem; }
+.admin-panel form { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.admin-panel input { font: inherit; max-width: 100%; padding: .5rem; }

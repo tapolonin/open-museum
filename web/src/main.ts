@@ -1,6 +1,7 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
+import { Presence, roomKey } from './presence';
 import { MuseumMap } from './museum-map';
 import { museumRooms, resolveRoom, connectedRooms } from './catalog';
 import type { Museum } from './catalog';
@@ -8,8 +9,12 @@ import type { Museum } from './catalog';
 @Component({
   selector: 'museum-app',
   imports: [MuseumMap],
+  providers: [Presence],
   template: `
-    <header><span>Open Museum</span></header>
+    <header>
+      <span>Open Museum</span>
+      <button type="button" (click)="toggleAdmin()">{{ adminView() ? 'Visitor view' : 'Admin view' }}</button>
+    </header>
     <main>
       @if (loading()) {
         <p role="status">Loading the catalog…</p>
@@ -24,10 +29,26 @@ import type { Museum } from './catalog';
             @for (item of museums(); track $index) { <option>{{ item.name }}</option> }
           </select>
         }
+        @if (adminView()) {
+          <section class="admin-panel" aria-label="Live occupancy">
+            <h2>Live occupancy</h2>
+            @if (presence.adminCounts()) {
+              <p><strong>{{ activeVisitors() }}</strong> active visitors in this museum</p>
+              <button type="button" (click)="presence.disconnect()">Lock admin view</button>
+            } @else {
+              <form (submit)="$event.preventDefault(); connectAdmin(key)">
+                <label for="admin-key">Admin key</label>
+                <input id="admin-key" #key type="password" required autocomplete="off">
+                <button type="submit">Show occupancy</button>
+              </form>
+            }
+            @if (presence.adminError(); as error) { <p role="status">{{ error }}</p> }
+          </section>
+        }
         <section class="map-section" aria-labelledby="map-title">
           <h2 id="map-title">Museum map</h2>
           <p>Outlined rooms connect directly to your current room. Select any room to open it.</p>
-          <museum-map [museum]="currentMuseum" [current]="room()?.id" [nearby]="nearbyIds()"
+          <museum-map [museum]="currentMuseum" [current]="room()?.id" [nearby]="nearbyIds()" [counts]="roomCounts()"
             (select)="openRoom($event)" />
         </section>
         <div class="layout">
@@ -77,6 +98,18 @@ import type { Museum } from './catalog';
   `
 })
 class MuseumApp {
+  readonly presence = inject(Presence);
+  readonly adminView = signal(false);
+  readonly roomCounts = computed(() => {
+    const counts = this.presence.adminCounts();
+    if (!this.adminView() || !counts) return undefined;
+    return Object.fromEntries(this.rooms().map(room => [
+      room.id, counts[roomKey(this.museumIndex(), room.id)] ?? 0
+    ]));
+  });
+  readonly activeVisitors = computed(() => Object.values(this.roomCounts() ?? {}).reduce(
+    (total, count) => total + count, 0
+  ));
   readonly museums = signal<Museum[]>([]);
   readonly loading = signal(true);
   readonly error = signal(false);
@@ -90,6 +123,11 @@ class MuseumApp {
 
   constructor() {
     void this.load();
+    effect(() => {
+      const room = this.room();
+      const key = room && !this.adminView() ? roomKey(this.museumIndex(), room.id) : undefined;
+      this.presence.enter(key);
+    });
   }
 
   async load() {
@@ -106,6 +144,16 @@ class MuseumApp {
     } finally {
       this.loading.set(false);
     }
+  }
+
+  toggleAdmin() {
+    this.adminView.update(open => !open);
+    if (!this.adminView()) this.presence.disconnect();
+  }
+
+  connectAdmin(input: HTMLInputElement) {
+    void this.presence.connect(input.value);
+    input.value = '';
   }
 
   selectMuseum(index: number) {
