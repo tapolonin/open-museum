@@ -1,0 +1,29 @@
+# Open Museum
+
+Open Museum is a browser-based museum explorer. Browse buildings and floors, enter rooms, read about works, and follow connections between rooms. Angular renders the visit, and a Java HTTP API serves the catalog.
+
+## Run locally
+
+Use Java 21 and Node.js 24. From the repository root, start the API with the optional fictional example:
+
+```sh
+java server/MuseumServer.java examples/catalog.json
+```
+
+In a second terminal:
+
+```sh
+cd web
+npm ci
+npm start
+```
+
+Open http://localhost:4200. To check the production build, run `npm run build` from `web`.
+
+## Bring your own catalog
+
+Pass your JSON catalog path as the first argument to the Java server. Launch with no argument to serve an empty museum list. The API exposes the selected catalog at `GET /api/catalog`.
+
+A catalog has a `museums` array. Each museum has a name and a list of buildings. Each building has a name and a list of floors. Each floor has a name and a list of rooms. Rooms have a name, theme, ID, connections, and works. Use unique room IDs within a museum. List target room IDs in `connections` and add a reverse connection when visitors should be able to travel in both directions. Each work has a title, creator, medium, and description. Use empty arrays for rooms with no works or connections.
+
+The example catalog is entirely fictional. The app builds and runs independently of that file.

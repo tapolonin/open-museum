@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #242323;
+  background: #f5f2eb;
+}
+
+body { margin: 0; }
+header { background: #272320; color: #fffaf0; padding: 1rem max(1.25rem, calc((100% - 70rem) / 2)); }
+header span { white-space: nowrap; }
+main { max-width: 70rem; margin: auto; padding: 2rem 1.25rem 4rem; }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.1; }
+h1 { font-size: clamp(2.6rem, 8vw, 5rem); margin: 0 0 2rem; }
+h2 { font-size: 2rem; margin: 0 0 1rem; }
+h3 { margin: 0 0 .4rem; }
+.layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr); gap: 1.5rem; }
+nav { padding: .5rem 0; }
+nav h2 { font-size: 1.4rem; }
+nav h3 { margin-top: 1rem; }
+nav button { display: block; width: 100%; text-align: left; }
+section { position: relative; background: #fffcf6; border-top: 4px solid #87472f; padding: clamp(1.25rem, 4vw, 3rem); }
+.theme, .detail { color: #745344; }
+.theme { margin-top: 0; }
+article { border-top: 1px solid #ddd2c5; margin: 1.5rem 0; padding-top: 1.25rem; }
+article p { margin: 0 0 .5rem; }
+button, select { font: inherit; color: inherit; border: 1px solid #a68e7e; background: #fffaf2; padding: .55rem .8rem; }
+button { cursor: pointer; margin-bottom: .35rem; }
+button:hover, button[aria-current] { background: #eddccd; }
+:focus-visible { outline: 2px solid #884127; outline-offset: 3px; }
+select { margin: 0 0 1.5rem .5rem; }
+.connections { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+@media (max-width: 40rem) {
+  .layout { grid-template-columns: 1fr; }
+}

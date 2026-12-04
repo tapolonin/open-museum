@@ -1,0 +1,52 @@
+{
+  "museums": [
+    {
+      "name": "Museum of Everyday Light",
+      "buildings": [
+        {
+          "name": "East Pavilion",
+          "floors": [
+            {
+              "name": "Ground floor",
+              "rooms": [
+                {
+                  "id": "window-room",
+                  "name": "The Window Room",
+                  "theme": "Light through glass",
+                  "connections": ["shadow-study"],
+                  "works": [
+                    {
+                      "title": "North Window",
+                      "creator": "Mara Vale",
+                      "medium": "Oil on panel",
+                      "description": "A pale rectangle of morning light falls across an empty studio."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "First floor",
+              "rooms": [
+                {
+                  "id": "shadow-study",
+                  "name": "Shadow Study",
+                  "theme": "Light in motion",
+                  "connections": ["window-room"],
+                  "works": [
+                    {
+                      "title": "After the Sun Moved",
+                      "creator": "Ivo Arden",
+                      "medium": "Paper installation",
+                      "description": "Suspended sheets cast overlapping shadows that change as visitors walk past."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
